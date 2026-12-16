@@ -514,9 +514,9 @@ src="https://www.facebook.com/tr?id=1174921840367416&ev=PageView&noscript=1"
    Fotos ficam em assets/; veja o README para trocar ou acrescentar. */
 const site = {
   whatsappBase: "https://wa.me/5548988052002",
-  /* webhook opcional (ex.: Make) que recebe os dados do formulário; vazio = só abre o WhatsApp */
-  webhook: "",
-  mensagemWhatsApp: "Olá, vim pelo site do Rafael e quero fazer minha tatuagem!",
+  /* webhook do Make que recebe os dados do formulário, campo a campo; vazio = só abre o WhatsApp */
+  webhook: "https://hook.eu2.make.com/l2d44apt4jamx6b9xjduou7cmsb40mf2",
+  mensagemWhatsApp: "Rafael, acabei de me cadastrar no site, quero fazer meu orçamento.",
   marquee: ["HIPER-REALISMO", "DETALHISMO", "PRECISÃO", "EXCLUSIVIDADE", "PROJETOS PERSONALIZADOS", "AUTENTICIDADE", "ALTO PADRÃO"],
   estilos: [
     /* trabalhos do Rafael */
@@ -1016,7 +1016,7 @@ renderMarquee();
     const dados = {
       nome: nome.value.trim(), whatsapp: telefone, whatsapp_numero: numeroIntl, pais: nomePais(pais),
       local_do_corpo: selLocal.options[selLocal.selectedIndex].text, tamanho: selTam.options[selTam.selectedIndex].text,
-      orcamento: selOrc.options[selOrc.selectedIndex].text, moeda: pais.moeda, ideia: ideia.value.trim(),
+      orcamento: selOrc.options[selOrc.selectedIndex].text.replace(/[\u00a0\u202f]/g, " "), moeda: pais.moeda, ideia: ideia.value.trim(),
       idioma: NOME_IDIOMA[lang], pagina: location.href,
       data_envio: new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()).replace(",", ""),
     };
@@ -1060,7 +1060,7 @@ renderMarquee();
 const I18N = {
   en: {
     desc: "High-end hyper-realism: realistic, original tattoos with 100% custom projects. Discover the work of tattoo artist Rafael Luzart and request your quote on WhatsApp.",
-    msg: "Hi, I came from Rafael's website and I'd like to get a tattoo!",
+    msg: "Rafael, I just signed up on the website and I'd like to get a quote.",
     ampliar: "Enlarge: ", ampliarFoto: "Enlarge photo: ", googleAria: "Google review", starsAria: "5 out of 5 stars",
     t: {
       h1: '<span style="white-space:nowrap">High‑end</span> hyper‑realism',
@@ -1129,7 +1129,7 @@ const I18N = {
   },
   es: {
     desc: "Hiperrealismo de alto nivel: tatuajes realistas y de autor, con proyectos 100% personalizados. Conoce el trabajo del tatuador Rafael Luzart y solicita tu presupuesto por WhatsApp.",
-    msg: "¡Hola! Vengo del sitio web de Rafael y quiero hacerme un tatuaje.",
+    msg: "Rafael, acabo de registrarme en el sitio web y quiero pedir mi presupuesto.",
     ampliar: "Ampliar: ", ampliarFoto: "Ampliar foto: ", googleAria: "Reseña de Google", starsAria: "5 de 5 estrellas",
     t: {
       h1: 'Hiperrealismo de <span style="white-space:nowrap">alto nivel</span>',
