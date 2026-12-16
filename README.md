@@ -22,6 +22,15 @@ O site abre sempre em português. Os botões no canto superior direito (PT, EN, 
 
 Os textos em inglês e espanhol ficam no objeto `I18N`, no fim do `index.html`. Ao mudar um texto em português, mude também nas duas traduções.
 
+## Formulário de orçamento
+
+Fica na seção final, a do valor médio. O visitante preenche nome, telefone, local do corpo, tamanho, orçamento e ideia. O botão "Quero receber meu orçamento" valida os campos e abre o WhatsApp com tudo escrito, no idioma do visitante.
+
+- **Telefone com país:** o botão com a bandeira abre a lista de países, e cada país tem a sua máscara e a sua validação. O país acompanha o idioma (PT → Brasil, EN → Estados Unidos, ES → Espanha), mas o visitante pode trocar. Trocar o país não muda o idioma.
+- **Moeda do orçamento:** segue o país do telefone, só entre real, dólar, euro e franco suíço. Os números das faixas são os mesmos em qualquer moeda, só o símbolo muda: Brasil → R$; Suíça → CHF; Alemanha, Espanha, Portugal, Irlanda, França, Itália, Países Baixos e Reino Unido → €; os demais países → $.
+- **Onde mudar:** as faixas, as opções de local do corpo e de tamanho e os países ficam no bloco `FORMULÁRIO DE ORÇAMENTO` do `index.html` (`FAIXAS`, `FAIXAS_PT_BR`, `T.pt/en/es` e `PAISES`).
+- **Webhook (opcional):** para guardar os contatos numa planilha ou CRM pelo Make, coloque o endereço do webhook em `site.webhook`. Ele recebe `nome`, `whatsapp`, `whatsapp_numero`, `pais`, `local_do_corpo`, `tamanho`, `orcamento`, `moeda`, `ideia`, `idioma`, `data_envio` e `pagina`. Vazio, o formulário só abre o WhatsApp.
+
 ## Onde editar
 
 No fim do `index.html`, dentro do `<script>`, o objeto `site` guarda o conteúdo que muda com frequência:

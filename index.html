@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rafael Luzart Tattoo</title>
+<meta name="claude:search" content="Site de tatuador especializado em hiper-realismo, com banner em preto e dourado, carrossel de projetos recentes, portfólio de fotos, avaliações do Google e apresentação do artista. No final há um formulário escuro de orçamento que abre o WhatsApp com os dados preenchidos. Disponível em português, inglês e espanhol.">
 <meta name="description" content="Hiper-realismo de alto padrão: tatuagens realistas e autorais, com projetos 100% personalizados. Conheça o trabalho do tatuador Rafael Luzart e solicite seu orçamento pelo WhatsApp.">
 <link rel="icon" type="image/png" href="favicon-rafael.png">
 <link rel="preload" as="image" href="assets/banner-2.webp" imagesrcset="assets/banner-2-800.webp 800w, assets/banner-2.webp 1400w" imagesizes="(min-width: 900px) 56vw, 100vw" fetchpriority="high">
@@ -247,6 +248,42 @@ input::placeholder, textarea::placeholder { color: oklch(0.55 0.03 50); }
 .sent p { font-size: .875rem; color: var(--muted-fg); line-height: 1.6; }
 .btn-wa { background: oklch(0.55 0.15 150); color: oklch(1 0 0); font-size: 1rem; letter-spacing: .06em; padding-block: 1.1rem; }
 .btn-wa .icon-wa { width: 1.4rem; height: 1.4rem; }
+/* formulário na seção escura do orçamento */
+#orcamento form { margin-top: 2rem; }
+#orcamento label { color: var(--hero-fg); font-weight: 600; }
+#orcamento input, #orcamento select, #orcamento textarea, #orcamento .cc-btn {
+  background-color: oklch(0.17 0 0); border: 1px solid oklch(0.78 0.12 85 / .3); color: var(--hero-fg);
+  border-radius: .5rem; min-height: 3rem; transition: border-color .2s;
+}
+#orcamento input:focus, #orcamento select:focus, #orcamento textarea:focus, #orcamento .cc-btn:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+#orcamento input::placeholder, #orcamento textarea::placeholder { color: oklch(0.6 0 0); }
+#orcamento select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a45c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+#orcamento select:invalid { color: oklch(0.6 0 0); }
+#orcamento option { background: #1a1a1a; color: #fff; }
+#orcamento [aria-invalid="true"] { border-color: oklch(0.68 0.19 25); box-shadow: 0 0 0 1px oklch(0.68 0.19 25 / .6); }
+#orcamento .form-error { color: oklch(0.75 0.15 25); margin-top: .4rem; }
+#orcamento #f-err { margin-top: 0; text-align: center; }
+.av-nota { margin-top: .75rem; font-size: .75rem; color: var(--muted-fg); font-style: italic; }
+.av-nota:empty { display: none; }
+.wa-fallback { margin: 0; text-align: center; font-size: .9rem; }
+.wa-fallback a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.field-hint { margin: -.1rem 0 .5rem; font-size: .8rem; color: var(--hero-muted); }
+.phone-row { display: flex; gap: .6rem; }
+.phone-row input[type="tel"] { flex: 1; min-width: 0; }
+.cc { position: relative; flex: none; }
+.cc-btn { display: inline-flex; align-items: center; gap: .45rem; height: 100%; padding: 0 .75rem; font: inherit; font-size: .9rem; cursor: pointer; white-space: nowrap; }
+.cc-flag svg, .cc-list svg { display: block; width: 1.4rem; height: .95rem; border-radius: 2px; box-shadow: 0 0 0 1px oklch(1 0 0 / .2); }
+.cc-arrow { width: .9rem; height: .9rem; color: var(--gold); }
+.cc-list {
+  position: absolute; z-index: 30; top: calc(100% + .35rem); left: 0; width: min(21rem, calc(100vw - 32px)); max-height: 17rem;
+  overflow-y: auto; margin: 0; padding: .3rem; list-style: none; background: #161616; border: 1px solid oklch(0.78 0.12 85 / .35);
+  border-radius: .5rem; box-shadow: 0 12px 32px oklch(0 0 0 / .5); overscroll-behavior: contain;
+}
+.cc-list:focus { outline: none; }
+.cc-list li { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: .35rem; cursor: pointer; font-size: .875rem; color: var(--hero-fg); }
+.cc-list li:hover, .cc-list li.active { background: oklch(0.78 0.12 85 / .16); }
+.cc-list li[aria-selected="true"] .cc-name { color: var(--gold); }
+.cc-list .cc-dial { margin-left: auto; color: var(--hero-muted); font-variant-numeric: tabular-nums; }
 .btn-wa:disabled { opacity: .8; cursor: wait; transform: none; }
 @media (max-width: 440px) { .btn-wa { font-size: .85rem; letter-spacing: .03em; gap: .6rem; padding-inline: 1rem; } .btn-wa .icon-wa { width: 1.25rem; height: 1.25rem; } }
 
@@ -409,6 +446,7 @@ src="https://www.facebook.com/tr?id=1174921840367416&ev=PageView&noscript=1"
       </div>
       <div class="reviews-foot">
         <a class="link-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Luzart+Tattoo+Est%C3%BAdio+de+Tatuagem+e+Piercing" target="_blank" rel="noopener noreferrer"><span data-t="avLink">Ver todas as avaliações no Google</span> <svg class="icon"><use href="#i-ext"/></svg></a>
+        <p class="av-nota" data-t="avNota"></p>
         
       </div>
     </div>
@@ -420,7 +458,34 @@ src="https://www.facebook.com/tr?id=1174921840367416&ev=PageView&noscript=1"
         <h2 class="h2" data-t="orcTitulo">Qual o valor médio de uma tatuagem com Rafael Luzart?</h2>
         <p class="lead" style="max-width:30rem" data-t="orcTexto">Uma tatuagem com o <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> custa em média de <strong style="color:var(--foreground);font-weight:600">R$1.200&nbsp;a&nbsp;R$3.500</strong>, <strong style="color:var(--foreground);font-weight:600">sessão de 6 a 10 horas</strong>.</p>
         <p class="lead" style="max-width:none;margin-top:.75rem" data-t="orcSub">Solicite seu orçamento se cadastrando abaixo</p>
-        <div style="margin-top:2rem"><a class="btn btn-block btn-wa" id="wa-btn" href="https://wa.me/5548988052002" target="_blank" rel="noopener noreferrer"><svg class="icon icon-wa"><use href="#i-wa"/></svg><span data-t="orcBotao">Quero receber meu orçamento</span></a></div>
+        <form id="quote-form" novalidate>
+          <div>
+            <label for="f-nome" id="f-nome-l">Seu nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" required placeholder="Como podemos te chamar?">
+          </div>
+          <div>
+            <label for="f-tel" id="f-tel-l">Telefone de contato</label>
+            <p class="field-hint" id="f-tel-hint">O número para entrarmos em contato com você.</p>
+            <div class="phone-row">
+              <div class="cc">
+                <button type="button" class="cc-btn" id="cc-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cc-list"><span class="cc-flag" id="cc-flag"></span><span id="cc-code">+55</span><svg class="cc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <ul class="cc-list" id="cc-list" role="listbox" tabindex="-1" hidden></ul>
+              </div>
+              <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="f-tel-hint f-tel-err">
+              <input type="hidden" name="pais" id="f-pais">
+            </div>
+            <p class="form-error" id="f-tel-err" hidden></p>
+          </div>
+          <div class="row2">
+            <div><label for="f-local" id="f-local-l">Local do corpo</label><select id="f-local" name="local_do_corpo" required></select></div>
+            <div><label for="f-tam" id="f-tam-l">Tamanho aproximado</label><select id="f-tam" name="tamanho" required></select></div>
+          </div>
+          <div><label for="f-orc" id="f-orc-l">Qual o seu orçamento para essa tatuagem?</label><select id="f-orc" name="orcamento" required></select></div>
+          <div><label for="f-ideia" id="f-ideia-l">Ideia da tatuagem</label><textarea id="f-ideia" name="ideia" rows="4" required placeholder="Conte o que você imagina: tema, referências, significado..."></textarea></div>
+          <p class="form-error" id="f-err" role="alert" hidden></p>
+          <p class="wa-fallback" id="wa-fallback" hidden><a id="wa-link" href="https://wa.me/5548988052002" target="_blank" rel="noopener noreferrer"></a></p>
+          <button type="submit" class="btn btn-block btn-wa" id="wa-btn"><svg class="icon icon-wa" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="orcBotao">Quero receber meu orçamento</span></button>
+        </form>
       </div>
     </div>
   </section>
@@ -449,6 +514,8 @@ src="https://www.facebook.com/tr?id=1174921840367416&ev=PageView&noscript=1"
    Fotos ficam em assets/; veja o README para trocar ou acrescentar. */
 const site = {
   whatsappBase: "https://wa.me/5548988052002",
+  /* webhook opcional (ex.: Make) que recebe os dados do formulário; vazio = só abre o WhatsApp */
+  webhook: "",
   mensagemWhatsApp: "Olá, vim pelo site do Rafael e quero fazer minha tatuagem!",
   marquee: ["HIPER-REALISMO", "DETALHISMO", "PRECISÃO", "EXCLUSIVIDADE", "PROJETOS PERSONALIZADOS", "AUTENTICIDADE", "ALTO PADRÃO"],
   estilos: [
@@ -661,8 +728,332 @@ renderMarquee();
   if (!reduced) setInterval(() => { if (!paused && !document.hidden && $("lightbox").hidden) scroll(1); }, 4000);
 })();
 
-/* Botão do WhatsApp com a mensagem inicial */
-$("wa-btn").href = `${site.whatsappBase}?text=${encodeURIComponent(site.mensagemWhatsApp)}`;
+/* FORMULÁRIO DE ORÇAMENTO
+   Telefone com país (bandeira, máscara e validação), orçamento na moeda do país do telefone
+   (mesmos números, só muda o símbolo) e envio pelo WhatsApp no idioma do visitante.
+   O país acompanha o idioma (PT → Brasil, EN → Estados Unidos, ES → Espanha); trocar o país não muda o idioma. */
+(function () {
+  const form = $("quote-form");
+  if (!form) return;
+
+  /* faixas de orçamento: [de, até]; null = sem limite */
+  const FAIXAS = [[null, 1000], [1000, 2000], [2000, 4000], [4000, null]];
+  /* textos exatos em português com Brasil */
+  const FAIXAS_PT_BR = ["Até R$ 1.000", "De R$ 1.000 a R$ 2.000", "De R$ 2.000 a R$ 4.000", "Acima de R$ 4.000"];
+
+  /* país: código ISO, DDI, máscara (0 = dígito), mínimo de dígitos e moeda (só BRL, USD, EUR e CHF) */
+  const PAISES = [
+    { id: "BR", ddi: "55", mask: "(00) 00000-0000", min: 11, moeda: "BRL" },
+    { id: "DE", ddi: "49", mask: "0000 0000000", min: 10, moeda: "EUR" },
+    { id: "US", ddi: "1", mask: "(000) 000-0000", min: 10, moeda: "USD" },
+    { id: "ES", ddi: "34", mask: "000 00 00 00", min: 9, moeda: "EUR" },
+    { id: "PT", ddi: "351", mask: "000 000 000", min: 9, moeda: "EUR" },
+    { id: "AR", ddi: "54", mask: "00 0000-0000", min: 10, moeda: "USD" },
+    { id: "CL", ddi: "56", mask: "0 0000 0000", min: 9, moeda: "USD" },
+    { id: "CO", ddi: "57", mask: "000 000 0000", min: 10, moeda: "USD" },
+    { id: "MX", ddi: "52", mask: "00 0000 0000", min: 10, moeda: "USD" },
+    { id: "PY", ddi: "595", mask: "000 000 000", min: 9, moeda: "USD" },
+    { id: "PE", ddi: "51", mask: "000 000 000", min: 9, moeda: "USD" },
+    { id: "UY", ddi: "598", mask: "00 000 000", min: 8, moeda: "USD" },
+    { id: "CA", ddi: "1", mask: "(000) 000-0000", min: 10, moeda: "USD" },
+    { id: "GB", ddi: "44", mask: "0000 000000", min: 10, moeda: "EUR" },
+    { id: "IE", ddi: "353", mask: "00 000 0000", min: 9, moeda: "EUR" },
+    { id: "FR", ddi: "33", mask: "0 00 00 00 00", min: 9, moeda: "EUR" },
+    { id: "IT", ddi: "39", mask: "000 000 0000", min: 9, moeda: "EUR" },
+    { id: "NL", ddi: "31", mask: "0 00000000", min: 9, moeda: "EUR" },
+    { id: "CH", ddi: "41", mask: "00 000 00 00", min: 9, moeda: "CHF" },
+    { id: "AU", ddi: "61", mask: "000 000 000", min: 9, moeda: "USD" },
+    { id: "XX", ddi: "", mask: "", min: 8, moeda: "USD" }, /* outro país: código + número livre */
+  ];
+  const PADRAO_IDIOMA = { pt: "BR", en: "US", es: "ES" };
+  const LOCALE = { pt: "pt-BR", en: "en-US", es: "es-ES" };
+  const NOME_IDIOMA = { pt: "Português", en: "English", es: "Español" };
+
+  const T = {
+    pt: {
+      nome: "Seu nome", nomePh: "Como podemos te chamar?", tel: "Telefone de contato",
+      telHint: "O número para entrarmos em contato com você.", pais: "País do telefone",
+      local: "Local do corpo", tam: "Tamanho aproximado", orc: "Qual o seu orçamento para essa tatuagem?",
+      ideia: "Ideia da tatuagem", ideiaPh: "Conte o que você imagina: tema, referências, significado...",
+      selecione: "Selecione", outro: "Outro país", outroPh: "+00 000 000 000",
+      errCampos: "Preencha todos os campos para continuar.",
+      errTelBR: "Digite o DDD e o celular com o 9. Ex.: (48) 99999-9999",
+      errTel: "Digite o número de celular completo.", errOutro: "Digite o código do país e o número. Ex.: +44 7700 900123",
+      enviando: "Abrindo o WhatsApp…", reserva: "Se o WhatsApp não abriu, toque aqui para abrir",
+      faixa: ["Até {b}", "De {a} a {b}", "Acima de {a}"],
+      locais: ["Braço", "Antebraço", "Perna", "Costas", "Peito", "Barriga", "Outros"],
+      tamanhos: ["Abaixo de 5 cm", "De 5 a 10 cm", "De 10 a 15 cm", "De 15 a 20 cm", "Acima de 20 cm"],
+      msg: { nome: "Nome", tel: "Telefone", local: "Local do corpo", tam: "Tamanho aproximado", orc: "Orçamento", ideia: "Ideia" },
+    },
+    en: {
+      nome: "Your name", nomePh: "What should we call you?", tel: "Contact phone",
+      telHint: "The number we'll use to get in touch with you.", pais: "Phone country",
+      local: "Body placement", tam: "Approximate size", orc: "What is your budget for this tattoo?",
+      ideia: "Tattoo idea", ideiaPh: "Tell us what you have in mind: theme, references, meaning...",
+      selecione: "Select", outro: "Other country", outroPh: "+00 000 000 000",
+      errCampos: "Please fill in all fields to continue.",
+      errTelBR: "Enter the area code and the mobile number with the 9. E.g.: (48) 99999-9999",
+      errTel: "Enter the full mobile number.", errOutro: "Enter the country code and the number. E.g.: +44 7700 900123",
+      enviando: "Opening WhatsApp…", reserva: "If WhatsApp didn't open, tap here to open it",
+      faixa: ["Up to {b}", "{a} to {b}", "Over {a}"],
+      locais: ["Arm", "Forearm", "Leg", "Back", "Chest", "Belly", "Other"],
+      tamanhos: ["Under 5 cm", "5 to 10 cm", "10 to 15 cm", "15 to 20 cm", "Over 20 cm"],
+      msg: { nome: "Name", tel: "Phone", local: "Body placement", tam: "Approximate size", orc: "Budget", ideia: "Idea" },
+    },
+    es: {
+      nome: "Tu nombre", nomePh: "¿Cómo te llamamos?", tel: "Teléfono de contacto",
+      telHint: "El número para ponernos en contacto contigo.", pais: "País del teléfono",
+      local: "Zona del cuerpo", tam: "Tamaño aproximado", orc: "¿Cuál es tu presupuesto para este tatuaje?",
+      ideia: "Idea del tatuaje", ideiaPh: "Cuéntanos lo que imaginas: tema, referencias, significado...",
+      selecione: "Selecciona", outro: "Otro país", outroPh: "+00 000 000 000",
+      errCampos: "Completa todos los campos para continuar.",
+      errTelBR: "Escribe el código de área y el celular con el 9. Ej.: (48) 99999-9999",
+      errTel: "Escribe el número de celular completo.", errOutro: "Escribe el código del país y el número. Ej.: +44 7700 900123",
+      enviando: "Abriendo WhatsApp…", reserva: "Si WhatsApp no se abrió, toca aquí para abrirlo",
+      faixa: ["Hasta {b}", "De {a} a {b}", "Más de {a}"],
+      locais: ["Brazo", "Antebrazo", "Pierna", "Espalda", "Pecho", "Abdomen", "Otros"],
+      tamanhos: ["Menos de 5 cm", "De 5 a 10 cm", "De 10 a 15 cm", "De 15 a 20 cm", "Más de 20 cm"],
+      msg: { nome: "Nombre", tel: "Teléfono", local: "Zona del cuerpo", tam: "Tamaño aproximado", orc: "Presupuesto", ideia: "Idea" },
+    },
+  };
+
+  /* bandeiras em SVG (30×20), sem serviço externo */
+  const r = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  const h3 = (a, b, c) => r(0, 0, 30, 6.67, a) + r(0, 6.67, 30, 6.66, b) + r(0, 13.33, 30, 6.67, c);
+  const v3 = (a, b, c) => r(0, 0, 10, 20, a) + r(10, 0, 10, 20, b) + r(20, 0, 10, 20, c);
+  const UJ = `<path d="M0 0L15 10M15 0L0 10" stroke="#fff" stroke-width="2"/><path d="M0 0L15 10M15 0L0 10" stroke="#C8102E" stroke-width=".8"/><path d="M7.5 0V10M0 5H15" stroke="#fff" stroke-width="3"/><path d="M7.5 0V10M0 5H15" stroke="#C8102E" stroke-width="1.6"/>`;
+  const BANDEIRAS = {
+    BR: r(0, 0, 30, 20, "#009C3B") + `<path d="M15 2.2 27.6 10 15 17.8 2.4 10Z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M10.9 9.1c2.7-.6 5.6-.2 8.2 1.4" stroke="#fff" stroke-width=".7" fill="none"/>`,
+    DE: h3("#000", "#DD0000", "#FFCE00"),
+    US: r(0, 0, 30, 20, "#B22234") + [1.54, 4.62, 7.69, 10.77, 13.85, 16.92].map((y) => r(0, y, 30, 1.54, "#fff")).join("") + r(0, 0, 12, 10.77, "#3C3B6E"),
+    ES: r(0, 0, 30, 20, "#AA151B") + r(0, 5, 30, 10, "#F1BF00"),
+    PT: r(0, 0, 12, 20, "#006600") + r(12, 0, 18, 20, "#FF0000") + `<circle cx="12" cy="10" r="3.6" fill="#FFCC00"/>`,
+    AR: h3("#74ACDF", "#fff", "#74ACDF") + `<circle cx="15" cy="10" r="2" fill="#F6B40E"/>`,
+    CL: r(0, 0, 30, 10, "#fff") + r(0, 10, 30, 10, "#D52B1E") + r(0, 0, 10, 10, "#0039A6") + `<circle cx="5" cy="5" r="1.8" fill="#fff"/>`,
+    CO: r(0, 0, 30, 10, "#FCD116") + r(0, 10, 30, 5, "#003893") + r(0, 15, 30, 5, "#CE1126"),
+    MX: v3("#006847", "#fff", "#CE1126") + `<circle cx="15" cy="10" r="2" fill="#8C6B3E"/>`,
+    PY: h3("#D52B1E", "#fff", "#0038A8") + `<circle cx="15" cy="10" r="1.6" fill="none" stroke="#0038A8" stroke-width=".6"/>`,
+    PE: v3("#D91023", "#fff", "#D91023"),
+    UY: r(0, 0, 30, 20, "#fff") + [2.2, 6.7, 11.1, 15.6].map((y) => r(0, y, 30, 2.2, "#0038A8")).join("") + r(0, 0, 11, 11, "#fff") + `<circle cx="5.5" cy="5.5" r="2.6" fill="#FCD116"/>`,
+    CA: r(0, 0, 30, 20, "#fff") + r(0, 0, 7.5, 20, "#D80621") + r(22.5, 0, 7.5, 20, "#D80621") + `<path d="M15 4.5l1.3 2.6 1.9-.7-.6 3.6 1.9-1.4.5 1.6 1.6-.3-1 2.4 1 .7-4.1 1.6.4 1.9h-1.8l.4-1.9-4.1-1.6 1-.7-1-2.4 1.6.3.5-1.6 1.9 1.4-.6-3.6 1.9.7z" fill="#D80621"/>`,
+    GB: r(0, 0, 30, 20, "#012169") + `<path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.5"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.4"/>`,
+    IE: v3("#169B62", "#fff", "#FF883E"),
+    FR: v3("#0055A4", "#fff", "#EF4135"),
+    IT: v3("#009246", "#fff", "#CE2B37"),
+    NL: h3("#AE1C28", "#fff", "#21468B"),
+    CH: r(0, 0, 30, 20, "#D52B1E") + r(13.2, 4.5, 3.6, 11, "#fff") + r(9.5, 8.2, 11, 3.6, "#fff"),
+    AU: r(0, 0, 30, 20, "#012169") + UJ + `<g fill="#fff"><circle cx="7.5" cy="15" r="1.6"/><circle cx="22.5" cy="4" r=".9"/><circle cx="19.5" cy="9" r=".9"/><circle cx="25.5" cy="8.5" r=".9"/><circle cx="22.5" cy="16" r="1"/></g>`,
+    XX: r(0, 0, 30, 20, "#2a2a2a") + `<g fill="none" stroke="#d9d9d9" stroke-width="1"><circle cx="15" cy="10" r="6.5"/><ellipse cx="15" cy="10" rx="3" ry="6.5"/><path d="M8.5 10H21.5M9.5 6.5h11M9.5 13.5h11"/></g>`,
+  };
+  const bandeira = (id) => `<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false">${BANDEIRAS[id] || BANDEIRAS.XX}</svg>`;
+
+  let lang = "pt", pais = PAISES[0], ativo = 0;
+  const tel = $("f-tel"), btnPais = $("cc-btn"), lista = $("cc-list"), selOrc = $("f-orc");
+  const selLocal = $("f-local"), selTam = $("f-tam");
+
+  function nomePais(p) {
+    if (p.id === "XX") return T[lang].outro;
+    try { return new Intl.DisplayNames([LOCALE[lang]], { type: "region" }).of(p.id); } catch (e) { return p.id; }
+  }
+  function dinheiro(n, moeda) {
+    try {
+      /* espanhol: euro no padrão da Espanha (1.000 €), demais moedas no padrão latino ($ 1.000) */
+      const loc = lang === "es" && moeda !== "EUR" ? "es-AR" : LOCALE[lang];
+      return new Intl.NumberFormat(loc, { style: "currency", currency: moeda, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0, minimumFractionDigits: 0, useGrouping: "always" }).format(n);
+    } catch (e) { return `${moeda} ${n}`; }
+  }
+  function textoFaixa(i) {
+    if (lang === "pt" && pais.moeda === "BRL") return FAIXAS_PT_BR[i];
+    const [a, b] = FAIXAS[i], m = T[lang].faixa;
+    const tpl = a == null ? m[0] : b == null ? m[2] : m[1];
+    return tpl.replace("{a}", a != null ? dinheiro(a, pais.moeda) : "").replace("{b}", b != null ? dinheiro(b, pais.moeda) : "");
+  }
+
+  /* preenche um select mantendo a opção escolhida (value = índice) */
+  function preencher(sel, textos) {
+    const atual = sel.value;
+    sel.innerHTML = `<option value="" disabled>${esc(T[lang].selecione)}</option>` + textos.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join("");
+    sel.value = atual;
+    if (sel.value !== atual || atual === "") sel.selectedIndex = 0;
+  }
+  const renderOrcamento = () => preencher(selOrc, FAIXAS.map((_, i) => textoFaixa(i)));
+
+  /* telefone: só dígitos, sem DDI colado, sem 0 de discagem local (exceto Brasil e Itália) */
+  const maxDig = (p) => (p.mask.match(/0/g) || []).length;
+  function digitos(valor, p) {
+    let d = valor.replace(/\D/g, "");
+    if (p.id === "XX") return d.slice(0, 15);
+    if (p.id === "AR" && d.startsWith("549") && d.length > maxDig(p)) d = d.slice(3);
+    if (d.startsWith(p.ddi) && d.length > maxDig(p)) d = d.slice(p.ddi.length);
+    if (p.id !== "BR" && p.id !== "IT") d = d.replace(/^0+/, "");
+    return d.slice(0, maxDig(p));
+  }
+  function mascarar(d, p) {
+    if (p.id === "XX") return d ? "+" + d.replace(/^(\d{1,3})(\d)/, "$1 $2") : "";
+    let out = "", i = 0;
+    for (const c of p.mask) {
+      if (i >= d.length) break;
+      if (c === "0") out += d[i++]; else out += c;
+    }
+    return out; /* Alemanha e Itália aceitam número mais curto que a máscara */
+  }
+  function telValido(d, p) {
+    if (p.id === "XX") return d.length >= 8 && d.length <= 15;
+    if (p.id === "BR") return d.length === 11 && d[2] === "9";
+    return d.length >= p.min && d.length <= maxDig(p);
+  }
+  tel.addEventListener("input", () => {
+    const d = digitos(tel.value, pais);
+    tel.value = mascarar(d, pais);
+    if (tel.getAttribute("aria-invalid") === "true" && telValido(d, pais)) marcar(tel, false);
+  });
+
+  /* lista de países própria (com bandeiras) */
+  function renderLista() {
+    lista.innerHTML = PAISES.map((p, i) => `<li role="option" id="cc-${p.id}" data-i="${i}" aria-selected="${p === pais}">${bandeira(p.id)}<span class="cc-name">${esc(nomePais(p))}</span><span class="cc-dial">${p.ddi ? "+" + p.ddi : ""}</span></li>`).join("");
+  }
+  function renderBotao() {
+    $("cc-flag").innerHTML = bandeira(pais.id);
+    $("cc-code").textContent = pais.ddi ? "+" + pais.ddi : "+";
+    btnPais.setAttribute("aria-label", `${T[lang].pais}: ${nomePais(pais)} ${pais.ddi ? "+" + pais.ddi : ""}`.trim());
+    tel.placeholder = pais.id === "XX" ? T[lang].outroPh : pais.id === "BR" ? "(48) 99999-9999" : pais.mask.replace(/0/g, "9");
+    $("f-pais").value = nomePais(pais);
+  }
+  function escolherPais(p, foco) {
+    const d = digitos(tel.value, pais);
+    pais = p;
+    renderBotao(); renderOrcamento();
+    tel.value = mascarar(digitos(d, pais), pais);
+    if (foco) tel.focus();
+  }
+  function destacar(i) {
+    ativo = (i + PAISES.length) % PAISES.length;
+    lista.querySelectorAll("li").forEach((li, j) => li.classList.toggle("active", j === ativo));
+    const li = lista.children[ativo]; if (li) { li.scrollIntoView({ block: "nearest" }); lista.setAttribute("aria-activedescendant", li.id); }
+  }
+  function abrir() {
+    renderLista(); lista.hidden = false; btnPais.setAttribute("aria-expanded", "true");
+    destacar(PAISES.indexOf(pais)); lista.focus();
+  }
+  function fechar(devolverFoco) {
+    lista.hidden = true; btnPais.setAttribute("aria-expanded", "false");
+    if (devolverFoco) btnPais.focus();
+  }
+  btnPais.addEventListener("click", () => (lista.hidden ? abrir() : fechar(true)));
+  btnPais.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); abrir(); } });
+  lista.addEventListener("click", (e) => {
+    const li = e.target.closest("li"); if (!li) return;
+    escolherPais(PAISES[+li.dataset.i], false); fechar(false); tel.focus();
+  });
+  lista.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); destacar(ativo + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); destacar(ativo - 1); }
+    else if (e.key === "Home") { e.preventDefault(); destacar(0); }
+    else if (e.key === "End") { e.preventDefault(); destacar(PAISES.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); escolherPais(PAISES[ativo], false); fechar(false); tel.focus(); }
+    else if (e.key === "Escape" || e.key === "Tab") { fechar(e.key === "Escape"); }
+    else if (e.key.length === 1 && /\p{L}/u.test(e.key)) {
+      const k = e.key.toLocaleLowerCase(LOCALE[lang]);
+      for (let s = 1; s <= PAISES.length; s++) {
+        const j = (ativo + s) % PAISES.length;
+        if (nomePais(PAISES[j]).toLocaleLowerCase(LOCALE[lang]).normalize("NFD").replace(/\p{M}/gu, "").startsWith(k)) { destacar(j); break; }
+      }
+    }
+  });
+  document.addEventListener("pointerdown", (e) => { if (!lista.hidden && !e.target.closest(".cc")) fechar(false); });
+
+  /* erros */
+  function marcar(el, invalido) {
+    if (invalido) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+  }
+  function mostrarErro(id, texto) { const el = $(id); el.textContent = texto || ""; el.hidden = !texto; }
+  form.addEventListener("input", (e) => { if (e.target.matches("input:not(#f-tel), textarea") && e.target.value.trim()) marcar(e.target, false); });
+  form.addEventListener("change", (e) => { if (e.target.matches("select") && e.target.value !== "") marcar(e.target, false); });
+
+  /* textos do formulário no idioma atual */
+  function textos() {
+    const t = T[lang];
+    $("f-nome-l").textContent = t.nome; $("f-nome").placeholder = t.nomePh;
+    $("f-tel-l").textContent = t.tel; $("f-tel-hint").textContent = t.telHint;
+    $("f-local-l").textContent = t.local; $("f-tam-l").textContent = t.tam;
+    $("f-orc-l").textContent = t.orc; $("f-ideia-l").textContent = t.ideia; $("f-ideia").placeholder = t.ideiaPh;
+    lista.setAttribute("aria-label", t.pais);
+    $("wa-link").textContent = t.reserva;
+    preencher(selLocal, t.locais); preencher(selTam, t.tamanhos);
+    const errGeral = $("f-err"), errTel = $("f-tel-err");
+    if (!errGeral.hidden) errGeral.textContent = t.errCampos;
+    if (!errTel.hidden) errTel.textContent = pais.id === "BR" ? t.errTelBR : pais.id === "XX" ? t.errOutro : t.errTel;
+  }
+
+  /* chamado na troca de idioma: o país volta para o padrão do idioma */
+  window.formSetLang = function (l) {
+    lang = T[l] ? l : "pt";
+    textos();
+    escolherPais(PAISES.find((p) => p.id === PADRAO_IDIOMA[lang]), false);
+    if (!lista.hidden) renderLista();
+  };
+
+  /* envio: valida, monta a mensagem no idioma do visitante e abre o WhatsApp */
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = T[lang];
+    const nome = $("f-nome"), ideia = $("f-ideia");
+    const d = digitos(tel.value, pais);
+    const vazios = [nome, ideia].filter((el) => !el.value.trim()).concat([selLocal, selTam, selOrc].filter((s) => s.value === ""));
+    [nome, ideia, selLocal, selTam, selOrc].forEach((el) => marcar(el, vazios.includes(el)));
+    const telOk = telValido(d, pais);
+    marcar(tel, !telOk);
+    mostrarErro("f-tel-err", telOk ? "" : (!d ? "" : pais.id === "BR" ? t.errTelBR : pais.id === "XX" ? t.errOutro : t.errTel));
+    mostrarErro("f-err", vazios.length || !telOk ? t.errCampos : "");
+    if (vazios.length || !telOk) {
+      const primeiro = [nome, tel, selLocal, selTam, selOrc, ideia].find((el) => el.getAttribute("aria-invalid") === "true");
+      if (primeiro) primeiro.focus();
+      return;
+    }
+
+    const numeroIntl = pais.id === "XX" ? d : (pais.id === "AR" ? "549" + d : pais.ddi + d);
+    const telefone = pais.id === "XX" ? "+" + d : `+${pais.ddi} ${mascarar(d, pais)}`;
+    const dados = {
+      nome: nome.value.trim(), whatsapp: telefone, whatsapp_numero: numeroIntl, pais: nomePais(pais),
+      local_do_corpo: selLocal.options[selLocal.selectedIndex].text, tamanho: selTam.options[selTam.selectedIndex].text,
+      orcamento: selOrc.options[selOrc.selectedIndex].text, moeda: pais.moeda, ideia: ideia.value.trim(),
+      idioma: NOME_IDIOMA[lang], pagina: location.href,
+      data_envio: new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()).replace(",", ""),
+    };
+    const m = t.msg;
+    const texto = `${site.mensagemWhatsApp}\n\n*${m.nome}:* ${dados.nome}\n*${m.tel}:* ${dados.whatsapp}\n*${m.local}:* ${dados.local_do_corpo}\n*${m.tam}:* ${dados.tamanho}\n*${m.orc}:* ${dados.orcamento}\n*${m.ideia}:* ${dados.ideia}`;
+    const url = `${site.whatsappBase}?text=${encodeURIComponent(texto)}`;
+
+    const btn = $("wa-btn"), span = btn.querySelector("[data-t]"), textoBtn = span.innerHTML;
+    btn.disabled = true; span.textContent = t.enviando;
+    /* link de reserva: alguns navegadores bloqueiam a abertura automática */
+    const link = $("wa-link"); link.href = url; link.textContent = t.reserva; $("wa-fallback").hidden = false;
+    const seguir = () => {
+      btn.disabled = false; span.innerHTML = textoBtn;
+      let w = null;
+      try { w = window.open(url, "_blank"); } catch (er) {}
+      if (!w) { try { location.href = url; } catch (er) {} }
+    };
+    /* webhook opcional (ex.: Make): fica vazio enquanto não houver um */
+    if (site.webhook) {
+      const corpo = new URLSearchParams(dados).toString();
+      let feito = false;
+      const fim = () => { if (!feito) { feito = true; seguir(); } };
+      setTimeout(fim, 4000);
+      try {
+        fetch(site.webhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corpo, keepalive: true }).then(fim, () => {
+          try { navigator.sendBeacon && navigator.sendBeacon(site.webhook, new Blob([corpo], { type: "application/x-www-form-urlencoded" })); } catch (er) {}
+          fim();
+        });
+      } catch (er) { fim(); }
+    } else {
+      seguir(); /* abre na hora, dentro do clique, para o navegador não bloquear */
+    }
+  });
+
+  window.formSetLang("pt");
+})();
+
 
 /* IDIOMAS: PT (original da página), EN e ES.
    Textos fixos da página usam data-t (conteúdo) e data-ta (atributos). O português é lido da própria página. */
@@ -687,7 +1078,8 @@ const I18N = {
       avLink: "See all reviews on Google",
       orcTitulo: "What is the average price of a tattoo with Rafael Luzart?",
       orcTexto: 'A tattoo with <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> costs on average <strong style="color:var(--foreground);font-weight:600">R$1,200&nbsp;to&nbsp;R$3,500</strong> (Brazilian reais), <strong style="color:var(--foreground);font-weight:600">for a 6 to 10 hour session</strong>.',
-      orcSub: "Request your quote below",
+      orcSub: "Request your quote by filling out the form below",
+      avNota: "Reviews translated from Portuguese.",
       orcBotao: "Get my quote",
       direitos: "All rights reserved.",
     },
@@ -755,7 +1147,8 @@ const I18N = {
       avLink: "Ver todas las reseñas en Google",
       orcTitulo: "¿Cuál es el precio promedio de un tatuaje con Rafael Luzart?",
       orcTexto: 'Un tatuaje con <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> cuesta en promedio <strong style="color:var(--foreground);font-weight:600">R$1.200&nbsp;a&nbsp;R$3.500</strong> (reales brasileños), <strong style="color:var(--foreground);font-weight:600">sesión de 6 a 10 horas</strong>.',
-      orcSub: "Solicita tu presupuesto abajo",
+      orcSub: "Solicita tu presupuesto completando el formulario de abajo",
+      avNota: "Reseñas traducidas del portugués.",
       orcBotao: "Quiero recibir mi presupuesto",
       direitos: "Todos los derechos reservados.",
     },
@@ -838,7 +1231,9 @@ const I18N = {
     site.portfolio.forEach((f, i) => { f.alt = L.portfolio[i]; });
     site.avaliacoes.forEach((a, i) => { const v = L.avaliacoes[i]; a.tempo = v.tempo; a.texto = v.texto; if (a.foto) a.fotoAlt = v.fotoAlt || a.fotoAlt; });
     site.mensagemWhatsApp = L.msg;
-    $("wa-btn").href = `${site.whatsappBase}?text=${encodeURIComponent(site.mensagemWhatsApp)}`;
+    if (window.formSetLang) window.formSetLang(l);
+    const ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.content = { pt: "pt_BR", en: "en_US", es: "es_ES" }[l] || "pt_BR";
     const nE = site.estilos.length;
     document.querySelectorAll("#styles-track .style-card").forEach((c, i) => {
       const e = site.estilos[i % nE];
@@ -873,5 +1268,6 @@ const I18N = {
 $("year").textContent = new Date().getFullYear();
 </script>
 
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
