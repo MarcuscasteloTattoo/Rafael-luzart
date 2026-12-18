@@ -456,7 +456,7 @@ src="https://www.facebook.com/tr?id=1174921840367416&ev=PageView&noscript=1"
     <div class="wrap section">
       <div class="form-wrap">
         <h2 class="h2" data-t="orcTitulo">Qual o valor médio de uma tatuagem com Rafael Luzart?</h2>
-        <p class="lead" style="max-width:30rem" data-t="orcTexto">Uma tatuagem com o <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> custa em média de <strong style="color:var(--foreground);font-weight:600">R$1.200&nbsp;a&nbsp;R$3.500</strong>, <strong style="color:var(--foreground);font-weight:600">sessão de 6 a 10 horas</strong>.</p>
+        <p class="lead" style="max-width:30rem" data-t="orcTexto">Uma tatuagem com o <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> custa em média de <strong style="color:var(--foreground);font-weight:600">R$1.500&nbsp;a&nbsp;R$3.500</strong>, <strong style="color:var(--foreground);font-weight:600">sessão de 6 a 10 horas</strong>.</p>
         <p class="lead" style="max-width:none;margin-top:.75rem" data-t="orcSub">Solicite seu orçamento se cadastrando abaixo</p>
         <form id="quote-form" novalidate>
           <div>
@@ -737,9 +737,9 @@ renderMarquee();
   if (!form) return;
 
   /* faixas de orçamento: [de, até]; null = sem limite */
-  const FAIXAS = [[null, 1000], [1000, 2000], [2000, 4000], [4000, null]];
+  const FAIXAS = [[1500, 2500], [2500, null]];
   /* textos exatos em português com Brasil */
-  const FAIXAS_PT_BR = ["Até R$ 1.000", "De R$ 1.000 a R$ 2.000", "De R$ 2.000 a R$ 4.000", "Acima de R$ 4.000"];
+  const FAIXAS_PT_BR = ["De R$ 1.500 a R$ 2.500", "A partir de R$ 2.500"];
 
   /* país: código ISO, DDI, máscara (0 = dígito), mínimo de dígitos e moeda (só BRL, USD, EUR e CHF) */
   const PAISES = [
@@ -780,7 +780,7 @@ renderMarquee();
       errTelBR: "Digite o DDD e o celular com o 9. Ex.: (48) 99999-9999",
       errTel: "Digite o número de celular completo.", errOutro: "Digite o código do país e o número. Ex.: +44 7700 900123",
       enviando: "Abrindo o WhatsApp…", reserva: "Se o WhatsApp não abriu, toque aqui para abrir",
-      faixa: ["Até {b}", "De {a} a {b}", "Acima de {a}"],
+      faixa: ["Até {b}", "De {a} a {b}", "A partir de {a}"],
       locais: ["Braço", "Antebraço", "Perna", "Costas", "Peito", "Barriga", "Outros"],
       tamanhos: ["Abaixo de 5 cm", "De 5 a 10 cm", "De 10 a 15 cm", "De 15 a 20 cm", "Acima de 20 cm"],
       msg: { nome: "Nome", tel: "Telefone", local: "Local do corpo", tam: "Tamanho aproximado", orc: "Orçamento", ideia: "Ideia" },
@@ -795,7 +795,7 @@ renderMarquee();
       errTelBR: "Enter the area code and the mobile number with the 9. E.g.: (48) 99999-9999",
       errTel: "Enter the full mobile number.", errOutro: "Enter the country code and the number. E.g.: +44 7700 900123",
       enviando: "Opening WhatsApp…", reserva: "If WhatsApp didn't open, tap here to open it",
-      faixa: ["Up to {b}", "{a} to {b}", "Over {a}"],
+      faixa: ["Up to {b}", "{a} to {b}", "{a} and up"],
       locais: ["Arm", "Forearm", "Leg", "Back", "Chest", "Belly", "Other"],
       tamanhos: ["Under 5 cm", "5 to 10 cm", "10 to 15 cm", "15 to 20 cm", "Over 20 cm"],
       msg: { nome: "Name", tel: "Phone", local: "Body placement", tam: "Approximate size", orc: "Budget", ideia: "Idea" },
@@ -810,7 +810,7 @@ renderMarquee();
       errTelBR: "Escribe el código de área y el celular con el 9. Ej.: (48) 99999-9999",
       errTel: "Escribe el número de celular completo.", errOutro: "Escribe el código del país y el número. Ej.: +44 7700 900123",
       enviando: "Abriendo WhatsApp…", reserva: "Si WhatsApp no se abrió, toca aquí para abrirlo",
-      faixa: ["Hasta {b}", "De {a} a {b}", "Más de {a}"],
+      faixa: ["Hasta {b}", "De {a} a {b}", "Desde {a}"],
       locais: ["Brazo", "Antebrazo", "Pierna", "Espalda", "Pecho", "Abdomen", "Otros"],
       tamanhos: ["Menos de 5 cm", "De 5 a 10 cm", "De 10 a 15 cm", "De 15 a 20 cm", "Más de 20 cm"],
       msg: { nome: "Nombre", tel: "Teléfono", local: "Zona del cuerpo", tam: "Tamaño aproximado", orc: "Presupuesto", ideia: "Idea" },
@@ -1077,7 +1077,7 @@ const I18N = {
       avLead: "See what clients say after getting tattooed by Rafael at Luzart Tattoo.",
       avLink: "See all reviews on Google",
       orcTitulo: "What is the average price of a tattoo with Rafael Luzart?",
-      orcTexto: 'A tattoo with <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> costs on average <strong style="color:var(--foreground);font-weight:600">R$1,200&nbsp;to&nbsp;R$3,500</strong> (Brazilian reais), <strong style="color:var(--foreground);font-weight:600">for a 6 to 10 hour session</strong>.',
+      orcTexto: 'A tattoo with <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> costs on average <strong style="color:var(--foreground);font-weight:600">R$1,500&nbsp;to&nbsp;R$3,500</strong> (Brazilian reais), <strong style="color:var(--foreground);font-weight:600">for a 6 to 10 hour session</strong>.',
       orcSub: "Request your quote by filling out the form below",
       avNota: "Reviews translated from Portuguese.",
       orcBotao: "Get my quote",
@@ -1146,7 +1146,7 @@ const I18N = {
       avLead: "Mira lo que cuentan los clientes después de tatuarse con Rafael en Luzart Tattoo.",
       avLink: "Ver todas las reseñas en Google",
       orcTitulo: "¿Cuál es el precio promedio de un tatuaje con Rafael Luzart?",
-      orcTexto: 'Un tatuaje con <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> cuesta en promedio <strong style="color:var(--foreground);font-weight:600">R$1.200&nbsp;a&nbsp;R$3.500</strong> (reales brasileños), <strong style="color:var(--foreground);font-weight:600">sesión de 6 a 10 horas</strong>.',
+      orcTexto: 'Un tatuaje con <strong style="color:var(--foreground);font-weight:600">Rafael Luzart</strong> cuesta en promedio <strong style="color:var(--foreground);font-weight:600">R$1.500&nbsp;a&nbsp;R$3.500</strong> (reales brasileños), <strong style="color:var(--foreground);font-weight:600">sesión de 6 a 10 horas</strong>.',
       orcSub: "Solicita tu presupuesto completando el formulario de abajo",
       avNota: "Reseñas traducidas del portugués.",
       orcBotao: "Quiero recibir mi presupuesto",
