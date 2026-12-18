@@ -28,7 +28,7 @@ Fica na seção final, a do valor médio. O visitante preenche nome, telefone, l
 
 - **Telefone com país:** o botão com a bandeira abre a lista de países, e cada país tem a sua máscara e a sua validação. O país acompanha o idioma (PT → Brasil, EN → Estados Unidos, ES → Espanha), mas o visitante pode trocar. Trocar o país não muda o idioma.
 - **Moeda do orçamento:** segue o país do telefone, só entre real, dólar, euro e franco suíço. Os números das faixas são os mesmos em qualquer moeda, só o símbolo muda: Brasil → R$; Suíça → CHF; Alemanha, Espanha, Portugal, Irlanda, França, Itália, Países Baixos e Reino Unido → €; os demais países → $.
-- **Faixas atuais:** "De R$ 1.500 a R$ 2.500" e "A partir de R$ 2.500".
+- **Faixas atuais:** até R$ 1.500; de R$ 1.500 a R$ 2.500; de R$ 2.500 a R$ 4.000; de R$ 4.000 a R$ 6.000; acima de R$ 6.000.
 - **Onde mudar:** as faixas, as opções de local do corpo e de tamanho e os países ficam no bloco `FORMULÁRIO DE ORÇAMENTO` do `index.html` (`FAIXAS`, `FAIXAS_PT_BR`, `T.pt/en/es` e `PAISES`).
 - **Webhook do Make:** o endereço fica em `site.webhook`. Cada envio manda os dados para o webhook e depois abre o WhatsApp. Ele recebe `nome`, `whatsapp`, `whatsapp_numero`, `pais`, `local_do_corpo`, `tamanho`, `orcamento`, `moeda`, `ideia`, `idioma`, `data_envio` e `pagina`. Se o webhook não responder em 4 segundos, o WhatsApp abre mesmo assim. Com `site.webhook` vazio, o formulário só abre o WhatsApp.
 

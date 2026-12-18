@@ -737,9 +737,9 @@ renderMarquee();
   if (!form) return;
 
   /* faixas de orçamento: [de, até]; null = sem limite */
-  const FAIXAS = [[1500, 2500], [2500, null]];
+  const FAIXAS = [[null, 1500], [1500, 2500], [2500, 4000], [4000, 6000], [6000, null]];
   /* textos exatos em português com Brasil */
-  const FAIXAS_PT_BR = ["De R$ 1.500 a R$ 2.500", "A partir de R$ 2.500"];
+  const FAIXAS_PT_BR = ["Até R$ 1.500", "De R$ 1.500 a R$ 2.500", "De R$ 2.500 a R$ 4.000", "De R$ 4.000 a R$ 6.000", "Acima de R$ 6.000"];
 
   /* país: código ISO, DDI, máscara (0 = dígito), mínimo de dígitos e moeda (só BRL, USD, EUR e CHF) */
   const PAISES = [
@@ -780,7 +780,7 @@ renderMarquee();
       errTelBR: "Digite o DDD e o celular com o 9. Ex.: (48) 99999-9999",
       errTel: "Digite o número de celular completo.", errOutro: "Digite o código do país e o número. Ex.: +44 7700 900123",
       enviando: "Abrindo o WhatsApp…", reserva: "Se o WhatsApp não abriu, toque aqui para abrir",
-      faixa: ["Até {b}", "De {a} a {b}", "A partir de {a}"],
+      faixa: ["Até {b}", "De {a} a {b}", "Acima de {a}"],
       locais: ["Braço", "Antebraço", "Perna", "Costas", "Peito", "Barriga", "Outros"],
       tamanhos: ["Abaixo de 5 cm", "De 5 a 10 cm", "De 10 a 15 cm", "De 15 a 20 cm", "Acima de 20 cm"],
       msg: { nome: "Nome", tel: "Telefone", local: "Local do corpo", tam: "Tamanho aproximado", orc: "Orçamento", ideia: "Ideia" },
@@ -795,7 +795,7 @@ renderMarquee();
       errTelBR: "Enter the area code and the mobile number with the 9. E.g.: (48) 99999-9999",
       errTel: "Enter the full mobile number.", errOutro: "Enter the country code and the number. E.g.: +44 7700 900123",
       enviando: "Opening WhatsApp…", reserva: "If WhatsApp didn't open, tap here to open it",
-      faixa: ["Up to {b}", "{a} to {b}", "{a} and up"],
+      faixa: ["Up to {b}", "{a} to {b}", "Over {a}"],
       locais: ["Arm", "Forearm", "Leg", "Back", "Chest", "Belly", "Other"],
       tamanhos: ["Under 5 cm", "5 to 10 cm", "10 to 15 cm", "15 to 20 cm", "Over 20 cm"],
       msg: { nome: "Name", tel: "Phone", local: "Body placement", tam: "Approximate size", orc: "Budget", ideia: "Idea" },
@@ -810,7 +810,7 @@ renderMarquee();
       errTelBR: "Escribe el código de área y el celular con el 9. Ej.: (48) 99999-9999",
       errTel: "Escribe el número de celular completo.", errOutro: "Escribe el código del país y el número. Ej.: +44 7700 900123",
       enviando: "Abriendo WhatsApp…", reserva: "Si WhatsApp no se abrió, toca aquí para abrirlo",
-      faixa: ["Hasta {b}", "De {a} a {b}", "Desde {a}"],
+      faixa: ["Hasta {b}", "De {a} a {b}", "Más de {a}"],
       locais: ["Brazo", "Antebrazo", "Pierna", "Espalda", "Pecho", "Abdomen", "Otros"],
       tamanhos: ["Menos de 5 cm", "De 5 a 10 cm", "De 10 a 15 cm", "De 15 a 20 cm", "Más de 20 cm"],
       msg: { nome: "Nombre", tel: "Teléfono", local: "Zona del cuerpo", tam: "Tamaño aproximado", orc: "Presupuesto", ideia: "Idea" },
