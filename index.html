@@ -516,6 +516,8 @@ const site = {
   whatsappBase: "https://wa.me/5548988052002",
   /* webhook do Make que recebe os dados do formulário, campo a campo; vazio = só abre o WhatsApp */
   webhook: "https://hook.eu2.make.com/l2d44apt4jamx6b9xjduou7cmsb40mf2",
+  /* backup dos leads no Google Sheets (Apps Script), em paralelo ao Make; vazio = desligado */
+  planilha: "https://script.google.com/macros/s/AKfycbzKnKkIWcG8keAUIqYDFc61r0UJN6tHFG-Rla2pVpl3jNvWXu2EdGRUN6o0EU3ECQEw/exec",
   mensagemWhatsApp: "Rafael, acabei de me cadastrar no site, quero fazer meu orçamento.",
   marquee: ["HIPER-REALISMO", "DETALHISMO", "PRECISÃO", "EXCLUSIVIDADE", "PROJETOS PERSONALIZADOS", "AUTENTICIDADE", "ALTO PADRÃO"],
   estilos: [
@@ -993,6 +995,28 @@ renderMarquee();
     if (!lista.hidden) renderLista();
   };
 
+  /* LEAD (Meta Pixel): uma única vez por formulário enviado e confirmado, com o mesmo event_id da planilha */
+  let enviando = false;
+  const CHAVE_LEAD = "rl_lead_enviado", VALIDADE_LEAD = 24 * 60 * 60 * 1000;
+  function novoEventId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (er) {}
+    return "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  function leadJaEnviado(digital) {
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CHAVE_LEAD) || "null");
+      if (salvo && salvo.digital === digital && Date.now() - salvo.quando < VALIDADE_LEAD) return salvo.eventId;
+    } catch (er) {}
+    return null;
+  }
+  const leadsDisparados = new Set();
+  function dispararLead(eventId, digital, repetido) {
+    if (repetido || leadsDisparados.has(eventId)) return;
+    leadsDisparados.add(eventId);
+    try { localStorage.setItem(CHAVE_LEAD, JSON.stringify({ digital, eventId, quando: Date.now() })); } catch (er) {}
+    try { if (window.fbq) fbq("track", "Lead", { content_name: "Formulário de orçamento" }, { eventID: eventId }); } catch (er) {}
+  }
+
   /* envio: valida, monta a mensagem no idioma do visitante e abre o WhatsApp */
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1024,11 +1048,34 @@ renderMarquee();
     const texto = `${site.mensagemWhatsApp}\n\n*${m.nome}:* ${dados.nome}\n*${m.tel}:* ${dados.whatsapp}\n*${m.local}:* ${dados.local_do_corpo}\n*${m.tam}:* ${dados.tamanho}\n*${m.orc}:* ${dados.orcamento}\n*${m.ideia}:* ${dados.ideia}`;
     const url = `${site.whatsappBase}?text=${encodeURIComponent(texto)}`;
 
+    /* um envio por vez: clique duplo ou Enter repetido não envia de novo */
+    if (enviando) return;
+    enviando = true;
+
+    /* event_id do envio: o mesmo vai para a planilha e para o Lead do Meta Pixel.
+       O mesmo formulário enviado de novo (voltou do WhatsApp, recarregou a página) reaproveita o event_id
+       e não dispara outro Lead. */
+    const digital = [dados.nome, dados.whatsapp_numero, dados.local_do_corpo, dados.tamanho, dados.orcamento, dados.ideia].join("|").toLowerCase();
+    const idAnterior = leadJaEnviado(digital);
+    const eventId = idAnterior || novoEventId();
+
+    /* backup na planilha: envio separado, sem esperar resposta, que não é cancelado quando o WhatsApp abre.
+       Se falhar, o Make e o WhatsApp seguem normalmente. event_id evita linha duplicada. */
+    if (site.planilha) {
+      try {
+        const corpoPlanilha = JSON.stringify(Object.assign({ event_id: eventId }, dados));
+        let foi = false;
+        try { foi = !!(navigator.sendBeacon && navigator.sendBeacon(site.planilha, new Blob([corpoPlanilha], { type: "text/plain;charset=UTF-8" }))); } catch (er) {}
+        if (!foi) fetch(site.planilha, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: corpoPlanilha }).catch(() => {});
+      } catch (er) {}
+    }
+
     const btn = $("wa-btn"), span = btn.querySelector("[data-t]"), textoBtn = span.innerHTML;
     btn.disabled = true; span.textContent = t.enviando;
     /* link de reserva: alguns navegadores bloqueiam a abertura automática */
     const link = $("wa-link"); link.href = url; link.textContent = t.reserva; $("wa-fallback").hidden = false;
     const seguir = () => {
+      enviando = false;
       btn.disabled = false; span.innerHTML = textoBtn;
       let w = null;
       try { w = window.open(url, "_blank"); } catch (er) {}
@@ -1041,18 +1088,27 @@ renderMarquee();
       const fim = () => { if (!feito) { feito = true; seguir(); } };
       setTimeout(fim, 4000);
       try {
-        fetch(site.webhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corpo, keepalive: true }).then(fim, () => {
+        fetch(site.webhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corpo, keepalive: true }).then(() => { dispararLead(eventId, digital, !!idAnterior); fim(); }, () => {
           try { navigator.sendBeacon && navigator.sendBeacon(site.webhook, new Blob([corpo], { type: "application/x-www-form-urlencoded" })); } catch (er) {}
           fim();
         });
       } catch (er) { fim(); }
     } else {
+      dispararLead(eventId, digital, !!idAnterior); /* sem webhook não há confirmação remota: o formulário validado conta */
       seguir(); /* abre na hora, dentro do clique, para o navegador não bloquear */
     }
   });
 
   window.formSetLang("pt");
 })();
+
+/* CONTACT (Meta Pixel): clique em contato direto, como um botão de WhatsApp ou telefone fora do formulário.
+   O botão de enviar o formulário e o link de reserva que aparece depois do envio não contam como Contact. */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/"], a[href^="whatsapp:"], a[href^="tel:"]');
+  if (!a || a.closest("#quote-form")) return;
+  try { if (window.fbq) fbq("track", "Contact"); } catch (er) {}
+}, true);
 
 
 /* IDIOMAS: PT (original da página), EN e ES.
